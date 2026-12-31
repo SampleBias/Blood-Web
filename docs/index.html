@@ -4,12 +4,12 @@
   <meta charset='utf-8'>
   <meta name='viewport' content='width=device-width,initial-scale=1'>
   <meta name='theme-color' content='#080809'>
-  <title>Blood Bath · Blood developer tools</title>
+  <title>Blood-Web · Blood developer tools</title>
   <meta name='description' content='Explore Blood Bath, Micro-HCT, Blood Skillz and the Qwen 3.5 4B Blood Coding Agent. Watch short terminal demos and get the code.'>
   <link rel='icon' href='drop.svg'>
   <link rel='preload' as='image' href='dusk.webp'>
-  <link rel='stylesheet' href='style.css'>
-  <script defer src='site.js'></script>
+  <link rel='stylesheet' href='style.css?v=2'>
+  <script defer src='site.js?v=2'></script>
 </head>
 <body id='top'>
 <svg class='symbols' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'>
@@ -21,7 +21,7 @@
 </svg>
 <header>
   <nav class='wrap' aria-label='Main'>
-    <a class='brand' href='#top'><img alt='' width='27' height='33' src='drop.svg'><img width='102' height='24' alt='Blood' src='brand.svg'></a>
+    <a class='brand' href='#top'><img alt='' width='27' height='33' src='drop.svg'><img width='234' height='36' alt='Blood-Web' src='brand.svg?v=2'></a>
     <details>
       <summary>Projects <svg viewBox='0 0 12 8' width='12' height='8' aria-hidden='true'><path d='m1 1 5 5 5-5' fill='none' stroke='currentColor' stroke-width='1.6'/></svg></summary>
       <div class='menu'>
@@ -87,25 +87,25 @@
   <span>Built with <a href='https://github.com/anomalyco/blood'>Blood</a> by <a href='https://github.com/SampleBias'>SampleBias</a></span>
   <a href='https://github.com/SampleBias/Blood-Web'>Site source <svg class='icon' aria-hidden='true'><use href='#external'/></svg></a>
 </footer>
-<dialog id='preview-bath' aria-labelledby='task-bath'>
-  <div class='window'><div class='bar'><h2 id='task-bath'>Run tests in Blood Bath</h2><button type='button' class='close' aria-label='Close demo'><svg aria-hidden='true' class='icon'><use href='#close'/></svg></button></div>
-  <div class='terminal'><img src='bloodbath-launch.png' alt='Blood Bath launch screen in agent mode with menu, help and shell shortcuts.'><div class='transcript'><div class='step'><div class='prompt'><b>You&gt;</b> <code>!blood test</code></div><samp>ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0</samp></div></div></div>
-  <div class='timeline'></div><div class='controls'><span>3s terminal replay</span><button type='button' class='replay'><svg aria-hidden='true' class='icon'><use href='#replay'/></svg>Replay</button></div></div>
+<dialog id='preview-bath' data-seconds='6' aria-labelledby='task-bath'>
+  <div class='window'><div class='bar'><h2 id='task-bath'>Fix a failing test with Blood Bath</h2><button type='button' class='close' aria-label='Close demo'><svg aria-hidden='true' class='icon'><use href='#close'/></svg></button></div>
+  <div class='terminal'><img src='bloodbath-launch.png' alt='Blood Bath launch screen in agent mode with menu, help and shell shortcuts.'><div class='transcript'><div class='step chat'><div class='prompt'><b>You</b> <code>Why does add(2, 3) fail?</code></div><samp><b>Blood Bath</b> <span class='reply'>It subtracts, so you get -1.</span></samp></div><div class='step chat'><div class='prompt'><b>You</b> <code>Fix it and rerun the test.</code></div><samp><b>Blood Bath</b> <span class='reply'>I changed a - b to a + b.</span></samp></div><samp class='outcome'>✓ blood test · 1 passed · 0 failed</samp></div></div>
+  <div class='timeline'></div><div class='controls'><span>6s sample chat</span><button type='button' class='replay'><svg aria-hidden='true' class='icon'><use href='#replay'/></svg>Replay</button></div></div>
 </dialog>
-<dialog id='preview-micro' aria-labelledby='task-micro'>
+<dialog id='preview-micro' data-seconds='3' aria-labelledby='task-micro'>
   <div class='window'><div class='bar'><h2 id='task-micro'>Check a project in Micro-HCT</h2><button type='button' class='close' aria-label='Close demo'><svg aria-hidden='true' class='icon'><use href='#close'/></svg></button></div>
   <div class='terminal'><img src='micro-hct-menu.png' alt='Micro-HCT with Qwen 3.5 4B selected and the file, build and chat commands.'><div class='transcript'><div class='step'><div class='prompt'><b>You&gt;</b> <code>/add main.blood</code></div><samp>✓ Attached main.blood to your next request.</samp></div><div class='step'><div class='prompt'><b>You&gt;</b> <code>/check</code></div><samp>blood check passed
 ok: check</samp></div></div></div>
   <div class='timeline'></div><div class='controls'><span>3s terminal replay</span><button type='button' class='replay'><svg aria-hidden='true' class='icon'><use href='#replay'/></svg>Replay</button></div></div>
 </dialog>
-<dialog id='preview-skills' aria-labelledby='task-skills'>
+<dialog id='preview-skills' data-seconds='3' aria-labelledby='task-skills'>
   <div class='window'><div class='bar'><h2 id='task-skills'>Load Blood of UT in Micro-HCT</h2><button type='button' class='close' aria-label='Close demo'><svg aria-hidden='true' class='icon'><use href='#close'/></svg></button></div>
   <div class='terminal'><img src='skillz.webp' alt='Blood Skillz pixel banner. Agent Skillz bathed in Blood.'><div class='transcript'><div class='step'><div class='prompt'><b>You&gt;</b> <code>/skills</code></div><samp>/skills blood        Blood development
 /skills blood-of-ut  Verification and review</samp></div><div class='step'><div class='prompt'><b>You&gt;</b> <code>/skills blood-of-ut</code></div><samp>…
 Skill attached to the next request.</samp></div></div></div>
   <div class='timeline'></div><div class='controls'><span>3s terminal replay</span><button type='button' class='replay'><svg aria-hidden='true' class='icon'><use href='#replay'/></svg>Replay</button></div></div>
 </dialog>
-<dialog id='preview-qwen' aria-labelledby='task-qwen'>
+<dialog id='preview-qwen' data-seconds='3' aria-labelledby='task-qwen'>
   <div class='window'><div class='bar'><h2 id='task-qwen'>Ask Qwen about a function</h2><button type='button' class='close' aria-label='Close demo'><svg aria-hidden='true' class='icon'><use href='#close'/></svg></button></div>
   <div class='terminal'><img src='micro-hct-menu.png' alt='The Qwen 3.5 4B Blood Coding Agent running locally in Micro-HCT.'><div class='transcript'><div class='step'><div class='prompt'><b>You&gt;</b> <code>/add main.blood</code></div><samp>✓ Attached main.blood to your next request.</samp></div><div class='step'><div class='prompt'><b>You&gt;</b> <code>What string does greet() return?</code></div><samp>"hello from hello\n"</samp></div></div></div>
   <div class='timeline'></div><div class='controls'><span>3s terminal replay</span><button type='button' class='replay'><svg aria-hidden='true' class='icon'><use href='#replay'/></svg>Replay</button></div></div>

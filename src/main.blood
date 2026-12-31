@@ -9,11 +9,19 @@ priv struct Project {
     image: str,
     alt: str,
     task: str,
+    seconds: u64 = 3u64,
     steps: Vec<str>,
+    outcome: str = "",
 }
 
 priv fn step(command: str, result: str) -> str {
     "<div class='step'><div class='prompt'><b>You&gt;</b> <code>${escape(command)}</code></div><samp>${escape(result)}</samp></div>"
+}
+
+priv fn exchange(question: str, reply: str) -> str {
+    let out = "<div class='step chat'><div class='prompt'><b>You</b> <code>${escape(question)}</code></div>"
+    out.push("<samp><b>Blood Bath</b> <span class='reply'>${escape(reply)}</span></samp></div>")
+    out
 }
 
 priv fn projects() -> [Project; 4] {
@@ -25,8 +33,13 @@ priv fn projects() -> [Project; 4] {
             url: "https://github.com/SampleBias/BloodBath",
             image: "bloodbath-launch.png",
             alt: "Blood Bath launch screen in agent mode with menu, help and shell shortcuts.",
-            task: "Run tests in Blood Bath",
-            steps: [step("!blood test", "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0")],
+            task: "Fix a failing test with Blood Bath",
+            seconds: 6u64,
+            steps: [
+                exchange("Why does add(2, 3) fail?", "It subtracts, so you get -1."),
+                exchange("Fix it and rerun the test.", "I changed a - b to a + b."),
+            ],
+            outcome: "✓ blood test · 1 passed · 0 failed",
         },
         Project {
             id: "micro",
@@ -115,14 +128,16 @@ priv fn card(p: Project) -> str {
 }
 
 priv fn preview(p: Project) -> str {
-    let out = "<dialog id='preview-${p.id}' aria-labelledby='task-${p.id}'>\n"
+    let kind = if p.id == "bath" { "sample chat" } else { "terminal replay" }
+    let out = "<dialog id='preview-${p.id}' data-seconds='${p.seconds}' aria-labelledby='task-${p.id}'>\n"
     out.push("  <div class='window'><div class='bar'><h2 id='task-${p.id}'>${escape(p.task)}</h2>")
     out.push("<button type='button' class='close' aria-label='Close demo'>${icon("close")}</button></div>\n")
     out.push("  <div class='terminal'><img src='${p.image}' alt='${escape(p.alt)}'>")
     out.push("<div class='transcript'>")
     for item in p.steps { out.push(item) }
+    if !p.outcome.is_empty() { out.push("<samp class='outcome'>${escape(p.outcome)}</samp>") }
     out.push("</div></div>\n")
-    out.push("  <div class='timeline'></div><div class='controls'><span>3s terminal replay</span>")
+    out.push("  <div class='timeline'></div><div class='controls'><span>${p.seconds}s ${kind}</span>")
     out.push("<button type='button' class='replay'>${icon("replay")}Replay</button></div></div>\n</dialog>\n")
     out
 }

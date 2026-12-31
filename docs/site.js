@@ -18,7 +18,7 @@ document.addEventListener("focusin", event => {
 // and the dialog keeps its final dimensions throughout the replay.
 function play(dialog) {
   stopReplay(dialog);
-  const duration = 3000;
+  const duration = Number(dialog.dataset.seconds) * 1000;
   const steps = dialog.querySelectorAll(".step");
   const interval = duration / steps.length;
   function reveal(element, delay) {
@@ -26,19 +26,28 @@ function play(dialog) {
       duration: 1, delay, fill: "backwards"
     });
   }
+  function stream(element, parts, start, length) {
+    const spans = parts.map((part, i) => {
+      const span = document.createElement("span");
+      span.textContent = part;
+      reveal(span, start + length * i / parts.length);
+      return span;
+    });
+    element.replaceChildren(...spans);
+  }
   steps.forEach((step, index) => {
     const start = interval * index;
     const command = step.querySelector("code");
-    const letters = Array.from(command.textContent, char => {
-      const span = document.createElement("span");
-      span.textContent = char;
-      return span;
-    });
-    command.replaceChildren(...letters);
+    const reply = step.querySelector(".reply");
     reveal(step, start);
-    letters.forEach((letter, i) => reveal(letter, start + interval * (.08 + .46 * i / letters.length)));
-    reveal(step.querySelector("samp"), start + interval * .66);
+    stream(command, Array.from(command.textContent), start + interval * .05, interval * (reply ? .29 : .46));
+    reveal(step.querySelector("samp"), start + interval * (reply ? .42 : .66));
+    if (reply) {
+      stream(reply, reply.textContent.match(/\S+\s*/g), start + interval * .46, interval * .29);
+    }
   });
+  const outcome = dialog.querySelector(".outcome");
+  if (outcome) reveal(outcome, duration - interval * .19);
   dialog.querySelector(".timeline").animate(
     [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], duration
   );

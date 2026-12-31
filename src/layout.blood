@@ -6,12 +6,12 @@ priv const HEAD: str = r#"<!doctype html>
   <meta charset='utf-8'>
   <meta name='viewport' content='width=device-width,initial-scale=1'>
   <meta name='theme-color' content='#080809'>
-  <title>Blood Bath · Blood developer tools</title>
+  <title>Blood-Web · Blood developer tools</title>
   <meta name='description' content='Explore Blood Bath, Micro-HCT, Blood Skillz and the Qwen 3.5 4B Blood Coding Agent. Watch short terminal demos and get the code.'>
   <link rel='icon' href='drop.svg'>
   <link rel='preload' as='image' href='dusk.webp'>
-  <link rel='stylesheet' href='style.css'>
-  <script defer src='site.js'></script>
+  <link rel='stylesheet' href='style.css?v=2'>
+  <script defer src='site.js?v=2'></script>
 </head>
 <body id='top'>
 <svg class='symbols' aria-hidden='true' xmlns='http://www.w3.org/2000/svg'>
@@ -23,7 +23,7 @@ priv const HEAD: str = r#"<!doctype html>
 </svg>
 <header>
   <nav class='wrap' aria-label='Main'>
-    <a class='brand' href='#top'><img alt='' width='27' height='33' src='drop.svg'><img width='102' height='24' alt='Blood' src='brand.svg'></a>
+    <a class='brand' href='#top'><img alt='' width='27' height='33' src='drop.svg'><img width='234' height='36' alt='Blood-Web' src='brand.svg?v=2'></a>
     <details>
       <summary>Projects <svg viewBox='0 0 12 8' width='12' height='8' aria-hidden='true'><path d='m1 1 5 5 5-5' fill='none' stroke='currentColor' stroke-width='1.6'/></svg></summary>
       <div class='menu'>

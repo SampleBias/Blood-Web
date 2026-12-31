@@ -31,9 +31,10 @@ nav, .brand, summary, .profile, .actions, .actions a, footer, footer a,
   align-items: center;
 }
 nav { gap: 34px; height: 74px; font-size: 15px; font-weight: 550; }
-.brand { gap: 11px; margin-right: auto; }
+.brand { gap: 11px; margin-right: auto; min-width: 0; }
+.brand img:last-child { min-width: 0; height: auto; }
 .brand:hover { filter: brightness(1.24); }
-details { position: relative; }
+details { position: relative; flex: none; }
 summary { gap: 10px; list-style: none; min-height: 44px; }
 summary::-webkit-details-marker { display: none; }
 summary svg { color: var(--muted); }
@@ -177,6 +178,22 @@ dialog::backdrop { background: #030205d9; backdrop-filter: blur(5px); }
 .prompt { color: white; }
 .prompt b { color: var(--red); }
 samp { display: block; color: #c1bdc0; }
+.chat .prompt, .chat samp {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  padding: 9px 12px;
+}
+.chat .prompt { background: #141316; border-radius: 5px; }
+.chat .prompt b { color: var(--muted); }
+.chat samp { color: var(--text); }
+.chat samp b { color: var(--red); }
+.outcome { padding: 6px 12px 0; color: #ff8189; font-weight: bold; }
+@media (max-width: 460px) {
+  .chat .prompt, .chat samp { grid-template-columns: 1fr; padding: 6px 8px; }
+  .chat b { font-size: 12px; }
+  .chat + .chat { margin-top: 6px; }
+  .outcome { padding-inline: 0; font-size: 12px; text-align: center; }
+}
 .timeline { height: 2px; background: var(--red); transform-origin: left; }
 .controls { font-size: 14px; color: var(--muted); }
 .controls button { color: var(--text); min-height: 38px; gap: 8px; font-weight: 600; }
@@ -220,8 +237,8 @@ samp { display: block; color: #c1bdc0; }
 @media (max-width: 760px) {
   nav { height: 62px; gap: 18px; font-size: 14px; }
   .brand { gap: 8px; }
-  .brand img:first-child { width: 21px; height: auto; }
-  .brand img:last-child { width: 85px; height: auto; }
+  .brand img:first-child { flex: none; width: 21px; height: auto; }
+  .brand img:last-child { width: 195px; }
   .profile { padding-left: 18px; }
   .profile .icon:last-child, .profile span { display: none; }
   .scene {

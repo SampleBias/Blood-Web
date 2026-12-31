@@ -1,4 +1,4 @@
-# Blood Web
+# Blood-Web
 
 A static landing page for [Blood Bath](https://github.com/SampleBias/BloodBath), [Micro-HCT](https://github.com/SampleBias/Micro-HCT), [Blood Skillz](https://github.com/SampleBias/Blood-Skillz-) and the [Qwen 3.5 4B Blood Coding Agent](https://huggingface.co/S4MPL3BI4S/Qwen3.5-4B-Blood-Coding-Agent-GGUF).
 
@@ -6,9 +6,9 @@ A static landing page for [Blood Bath](https://github.com/SampleBias/BloodBath),
 
 ## Preview
 
-Open [docs/index.html](docs/index.html) in a browser. The page works offline, including the four three-second terminal replays. Only the outbound links need internet access.
+Open [docs/index.html](docs/index.html) in a browser. All four demos work offline. Only the outbound links need internet access.
 
-The replays pair the projects’ own launch screens or banner with excerpts from local terminal sessions. Timing is compressed. The model example uses the Q4_K_M GGUF in Micro-HCT. The browser animates text without executing commands or loading the model. With reduced motion enabled, each demo opens on its final frame. With JavaScript off, the demo links open the images directly.
+Blood Bath shows a six-second sample conversation about a failing addition test. The dialogue is scripted and the test result was checked locally with Blood. The other three demos pair the projects’ own launch screens or banner with three-second replays of local terminal sessions. The model example uses the Q4_K_M GGUF in Micro-HCT. The browser animates text without executing commands or loading the model. With reduced motion enabled, each demo opens on its final frame. With JavaScript off, the demo links open the images directly.
 
 ## Publish
 
