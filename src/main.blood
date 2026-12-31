@@ -1,0 +1,148 @@
+namespace bloodweb
+
+priv struct Project {
+    id: str,
+    name: str,
+    summary: str,
+    url: str,
+    host: str = "GitHub",
+    image: str,
+    alt: str,
+    task: str,
+    steps: Vec<str>,
+}
+
+priv fn step(command: str, result: str) -> str {
+    "<div class='step'><div class='prompt'><b>You&gt;</b> <code>${escape(command)}</code></div><samp>${escape(result)}</samp></div>"
+}
+
+priv fn projects() -> [Project; 4] {
+    [
+        Project {
+            id: "bath",
+            name: "Blood Bath",
+            summary: "Write, test, and review Blood code in your terminal with local or cloud AI models.",
+            url: "https://github.com/SampleBias/BloodBath",
+            image: "bloodbath-launch.png",
+            alt: "Blood Bath launch screen in agent mode with menu, help and shell shortcuts.",
+            task: "Run tests in Blood Bath",
+            steps: [step("!blood test", "ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0")],
+        },
+        Project {
+            id: "micro",
+            name: "Micro-HCT",
+            summary: "A local AI coding agent for Blood. Run Qwen without an API key.",
+            url: "https://github.com/SampleBias/Micro-HCT",
+            image: "micro-hct-menu.png",
+            alt: "Micro-HCT with Qwen 3.5 4B selected and the file, build and chat commands.",
+            task: "Check a project in Micro-HCT",
+            steps: [
+                step("/add main.blood", "✓ Attached main.blood to your next request."),
+                step("/check", "blood check passed\nok: check"),
+            ],
+        },
+        Project {
+            id: "skills",
+            name: "Blood Skillz",
+            summary: "Two agent skills for writing Blood code and independently verifying changes.",
+            url: "https://github.com/SampleBias/Blood-Skillz-",
+            image: "skillz.webp",
+            alt: "Blood Skillz pixel banner. Agent Skillz bathed in Blood.",
+            task: "Load Blood of UT in Micro-HCT",
+            steps: [
+                step("/skills", "/skills blood        Blood development\n/skills blood-of-ut  Verification and review"),
+                step("/skills blood-of-ut", "…\nSkill attached to the next request."),
+            ],
+        },
+        Project {
+            id: "qwen",
+            name: "Qwen 3.5 4B",
+            summary: "The Blood Coding Agent model behind Micro-HCT, available in GGUF format.",
+            url: "https://huggingface.co/S4MPL3BI4S/Qwen3.5-4B-Blood-Coding-Agent-GGUF",
+            host: "Hugging Face",
+            image: "micro-hct-menu.png",
+            alt: "The Qwen 3.5 4B Blood Coding Agent running locally in Micro-HCT.",
+            task: "Ask Qwen about a function",
+            steps: [
+                step("/add main.blood", "✓ Attached main.blood to your next request."),
+                step("What string does greet() return?", "\"hello from hello\\n\""),
+            ],
+        },
+    ]
+}
+
+priv fn escape(value: str) -> str {
+    let escaped = std.text.replace(value, "&", "&amp;")
+    escaped = std.text.replace(escaped, "<", "&lt;")
+    escaped = std.text.replace(escaped, ">", "&gt;")
+    std.text.replace(escaped, "'", "&#39;")
+}
+
+priv fn icon(id: str) -> str {
+    "<svg aria-hidden='true' class='icon'><use href='#${id}'/></svg>"
+}
+
+priv fn actions(p: Project, featured: bool) -> str {
+    let host = if p.host == "GitHub" { icon("github") } else { "<span class='hug' aria-hidden='true'>🤗</span>" }
+    let label = if featured { "View on GitHub" } else { p.host.clone() }
+    let arrow = if featured { "" } else { icon("external") }
+    let demo = if featured { "Watch demo" } else { "Demo" }
+    let name = escape(p.name)
+    let out = "<div class='actions'>\n"
+    out.push("<a class='source' href='${escape(p.url)}' aria-label='${label} for ${name}'>${host}${label}${arrow}</a>\n")
+    out.push("<a class='demo' href='${p.image}' data-preview='${p.id}' aria-label='${demo} for ${name}'>${icon("play")}${demo}</a>\n</div>")
+    out
+}
+
+priv fn hero(p: Project) -> str {
+    let out = r#"<section class='hero' id='bath' aria-labelledby='title'>
+  <div class='scene' aria-hidden='true'></div>
+  <div class='wrap'>
+    <div class='intro'>
+      <div class='overline'><svg aria-hidden='true' viewBox='0 0 17 13'><path d='M7 0h3v2H7zM0 2h2v2h2v2h2V4h1V3h3v1h1v2h2V4h2V2h2v5h-1v3H1V7H0zM1 11h15v2H1z'/></svg>Flagship project</div>
+      <h1 id='title'><img src='blood-bath.svg' width='520' height='100' alt='Blood Bath'></h1>
+      <p class='tagline'>A coding harness bathed in Blood.</p>
+"#
+    out.push("      <p class='summary'>${escape(p.summary)}</p>\n      ${actions(p, true)}\n    </div>\n  </div>\n</section>\n")
+    out
+}
+
+priv fn card(p: Project) -> str {
+    let out = "<article id='${p.id}'>\n"
+    out.push("  <img class='artifact' width='68' height='68' alt='' src='${p.id}.svg'>\n")
+    out.push("  <h3>${escape(p.name)}</h3>\n  <p>${escape(p.summary)}</p>\n  ${actions(p, false)}\n</article>\n")
+    out
+}
+
+priv fn preview(p: Project) -> str {
+    let out = "<dialog id='preview-${p.id}' aria-labelledby='task-${p.id}'>\n"
+    out.push("  <div class='window'><div class='bar'><h2 id='task-${p.id}'>${escape(p.task)}</h2>")
+    out.push("<button type='button' class='close' aria-label='Close demo'>${icon("close")}</button></div>\n")
+    out.push("  <div class='terminal'><img src='${p.image}' alt='${escape(p.alt)}'>")
+    out.push("<div class='transcript'>")
+    for item in p.steps { out.push(item) }
+    out.push("</div></div>\n")
+    out.push("  <div class='timeline'></div><div class='controls'><span>3s terminal replay</span>")
+    out.push("<button type='button' class='replay'>${icon("replay")}Replay</button></div></div>\n</dialog>\n")
+    out
+}
+
+pub fn page() -> str {
+    let items = projects()
+    let out = HEAD.clone()
+    for p in items {
+        out.push("<a href='#${p.id}'>${escape(p.name)}</a>\n")
+    }
+    out.push(NAV_END)
+    out.push(hero(items[0u64]))
+    out.push(PROJECTS)
+    for i in 1u64..items.len() { out.push(card(items[i])) }
+    out.push(FOOT)
+    for p in items { out.push(preview(p)) }
+    out.push("</body>\n</html>\n")
+    out
+}
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.Fs.write_atomic("docs/index.html", page())?
+}

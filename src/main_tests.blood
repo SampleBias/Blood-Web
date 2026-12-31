@@ -1,0 +1,47 @@
+namespace bloodweb
+
+test "one flagship and three companion links point at the published projects" {
+    let html = page()
+    assert std.text.count(html, "<h1 ") == 1u64
+    assert std.text.count(html, "<article ") == 3u64
+    assert std.text.count(html, "class='source'") == 4u64
+    for url in [
+        "https://github.com/SampleBias/BloodBath",
+        "https://github.com/SampleBias/Micro-HCT",
+        "https://github.com/SampleBias/Blood-Skillz-",
+        "https://huggingface.co/S4MPL3BI4S/Qwen3.5-4B-Blood-Coding-Agent-GGUF",
+    ] {
+        assert std.text.count(html, "href='${url}'") == 1u64
+    }
+}
+
+test "each project has a unique anchor, screenshot fallback and replay" {
+    let html = page()
+    for p in projects() {
+        assert std.text.count(html, "id='${p.id}'") == 1u64
+        assert html.contains("href='#${p.id}'")
+        assert html.contains("href='${p.image}' data-preview='${p.id}'")
+        assert std.text.count(html, "id='preview-${p.id}'") == 1u64
+        assert !p.steps.is_empty()
+    }
+    assert !html.contains("src='/")
+    assert !html.contains("href='/")
+}
+
+test "terminal input and output render as plain text" {
+    let html = step("!echo 'a&b'", "<example>")
+    assert html.contains("!echo &#39;a&amp;b&#39;")
+    assert html.contains("&lt;example&gt;")
+    assert !html.contains("<example>")
+}
+
+test "the generator updates the Pages entry point without touching assets" {
+    provide { std.sys.MemFs() } {
+        std.sys.Fs.make_dir_all("docs")?
+        std.sys.write_text("docs/index.html", "old")?
+        std.sys.write_text("docs/style.css", "css")?
+        main()?
+        assert std.sys.Fs.read_text("docs/index.html")? == page()
+        assert std.sys.Fs.read_text("docs/style.css")? == "css"
+    }
+}
